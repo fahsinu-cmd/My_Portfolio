@@ -1,0 +1,19 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}{{ project.title }} — Project{% endblock %}
+
+{% block content %}
+<section class="project-hero">
+  {% if project.hero_video %}
+    <video class="project-hero-video" autoplay muted loop playsinline>
+      <source src="{{ project.hero_video }}" type="video/mp4">
+    </video>
+  {% endif %}
+  <div class="project-info">
+    <h1>{{ project.title }}</h1>
+    <p>{{ project.short_description }}</p>
+    {% if project.project_url %}
+      <a href="{{ project.project_url }}" class="btn">View project</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

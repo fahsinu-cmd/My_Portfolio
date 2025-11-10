@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Personal portfolio of {{ about.name|default:'Developer' }}">
+    <title>{% block title %}My Portfolio{% endblock %}</title>
+
+    <!-- Favicon (optional) -->
+    <link rel="icon" type="image/png" href="{% static 'portfolio/images/favicon.png' %}">
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}">
+    
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- GSAP and ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  </head>
+
+  <body>
+    <div class="site-wrapper">
+      {% block content %}{% endblock %}
+    </div>
+
+    <!-- Main JS -->
+    <script src="{% static 'portfolio/js/main.js' %}"></script>
+  </body>
+</html>

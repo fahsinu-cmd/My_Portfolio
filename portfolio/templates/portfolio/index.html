@@ -1,0 +1,111 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}{{ about.name }} — Portfolio{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+  <div class="hero-overlay">
+    <nav class="top-nav">
+      <div class="brand">{{ about.name }}</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <h1 class="headline">
+        Hi — I'm <span class="accent">{{ about.name }}</span>
+      </h1>
+      <p class="tagline">{{ about.title }}</p>
+      <a class="cta" href="#projects">See My Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about" class="about-section">
+  <div class="container about-grid">
+    {% if about.profile_image %}
+      <div class="about-image">
+        <img src="{{ about.profile_image.url }}" alt="{{ about.name }}" class="profile-img">
+      </div>
+    {% endif %}
+    <div class="about-content">
+      <h2 class="section-title">About Me</h2>
+      <p class="bio">{{ about.short_bio }}</p>
+      {% if about.resume %}
+        <a href="{{ about.resume.url }}" class="cta" target="_blank">Download Resume</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS SECTION ===== -->
+<section id="skills" class="skills-section">
+  <div class="container">
+    <h2 class="section-title">My Skills</h2>
+    <div class="skills-grid">
+      {% for skill in skills %}
+      <div class="skill-card">
+        <div class="skill-header">
+          {% if skill.icon %}
+            <i class="{{ skill.icon }}"></i>
+          {% endif %}
+          <h3>{{ skill.name }}</h3>
+        </div>
+        <div class="progress-bar">
+          <div class="progress" style="width: {{ skill.percentage }}%;"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS SECTION ===== -->
+<section id="projects" class="projects-section">
+  <div class="container">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+      {% for project in projects %}
+      <a href="{% url 'portfolio:project_detail' project.slug %}" class="project-card">
+        <div class="card-media">
+          {% if project.cover_image %}
+            <img src="{{ project.cover_image.url }}" alt="{{ project.title }}">
+          {% else %}
+            <div class="placeholder">{{ project.title }}</div>
+          {% endif %}
+        </div>
+        <div class="card-body">
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.short_description|truncatechars:100 }}</p>
+        </div>
+      </a>
+      {% empty %}
+      <p>No projects added yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<footer id="contact" class="site-footer">
+  <div class="container">
+    <h2 class="section-title">Let's Connect</h2>
+    <p>Interested in collaborating or hiring me? Reach me through:</p>
+    <div class="contact-links">
+      {% for c in contacts %}
+        <a href="{{ c.link }}" target="_blank" class="contact-btn">{{ c.platform }}</a>
+      {% endfor %}
+    </div>
+    <p class="footer-note">© {{ about.name }} — {{ now|date:"Y" }}</p>
+  </div>
+</footer>
+
+{% endblock %}
